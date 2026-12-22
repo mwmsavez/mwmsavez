@@ -29,7 +29,7 @@ Números de 03/11/2026:
 - Integração com a API do eContador (Alterdata): o que foi publicado e o que o cliente ainda não abriu
 - Cadastro de empresa nova automatizado: a empresa aparece no eContador e a ficha abre sozinha; robôs
   consultam inscrição estadual e Simples Nacional, e a gerência aprova com a prova na tela
-- **1.912 testes automatizados** e trilha de auditoria de cada mudança
+- **1.912 testes automatizados** (30/10/2026) e trilha de auditoria de cada mudança
 
 Desenvolvimento assistido por IA (Claude Code e ChatGPT), com especificação, revisão e validação próprias.
 
@@ -65,7 +65,7 @@ de clientes.
 |---|---|---|
 | **Apurações sem movimento** | Cruza a relação de empresas com os documentos de conferência antes de gerar as apurações de ICMS, ISSQN e PIS/COFINS sem movimento. Empresa com pendência é bloqueada com o motivo; arquivo existente nunca é sobrescrito. Desde 10/2026, também roda integrado à central de automação | Python |
 | **Emissor de NFS-e (padrão nacional)** | Aplicativo Windows que emite, consulta e cancela NFS-e pela API do Emissor Nacional, com o certificado A1 da própria empresa (conexão mTLS e XML assinado): busca o tomador no cadastro público do CNPJ, confere o CEP, aplica a tabela de serviços do município e valida o XML no esquema oficial antes de enviar. Só Simples Nacional, sem retenções. Instalador entregue aos clientes do escritório desde 11/2026, com 59 testes automatizados | C# · .NET 8 · WPF · Inno Setup |
-| **Faturamento consolidado** | Calcula o faturamento de até 12 competências a partir das apurações de vários sistemas (Alterdata, Sistema JB, PROMOB e outros), consolida matriz e filiais, confere com o balancete e a DRE e gera o demonstrativo em PDF assinado pelo responsável legal, arquivando os documentos usados e enviando tudo por e-mail à contabilidade | Python |
+| **Faturamento consolidado** | Calcula o faturamento de até 12 competências a partir das apurações de vários sistemas (Alterdata, Sistema JB, PROMOB e outros), consolida matriz e filiais, confere com o balancete e a DRE e gera o demonstrativo em PDF, pronto para a assinatura do responsável legal, arquivando os documentos usados e enviando tudo por e-mail à contabilidade | Python |
 | **Gestão de Extratos Bancários** | Lê a caixa de e-mail central, reconhece os extratos pelo conteúdo, identifica banco, conta, titular e competência, confronta a empresa com o cadastro do mês e arquiva o PDF na rede com nome padronizado, conferindo a cópia por hash e recibo assinado antes de retirar o original do Drive. Separa o documento guardado do pedido do cliente, que fica pendente até alguém responder. Em operação desde 09/2026 | Google Apps Script · Node.js · PowerShell · APIs Google · OCR |
 | **SPED Fiscal** | Cálculo do DIFAL e dos ajustes E111/E113 | Python |
 | **Ressarcimento de IPI** | Gera os arquivos R11 e R12 para importação no PER/DCOMP Web | Python |
