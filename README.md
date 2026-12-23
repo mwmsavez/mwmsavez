@@ -12,11 +12,10 @@ Portfólio: **[savez-portfolio.vercel.app](https://savez-portfolio.vercel.app)**
 
 ## Em destaque: Painel de Obrigações Acessórias
 
-Plataforma web que controla as obrigações fiscais de um escritório contábil e **dá baixa sozinha** ao ler
+Plataforma web que controla as obrigações fiscais de um escritório contábil e **dá baixa** lendo
 os documentos da equipe. Um agente reconhece cada arquivo pelo conteúdo (declaração, recibo, apuração,
 guia, comprovante), e o painel o amarra à obrigação certa e confere o que foi **apurado**, **declarado**,
-**cobrado em guia** e **pago**. Em produção desde agosto de 2026; homologado pela gestão em 16/10/2026 e
-usado pela equipe desde 22/10/2026.
+**cobrado em guia** e **pago**. Em produção desde agosto de 2026 e usado pela equipe desde 22/10/2026.
 
 Números de 03/11/2026:
 
@@ -29,7 +28,7 @@ Números de 03/11/2026:
 - Integração com a API do eContador (Alterdata): o que foi publicado e o que o cliente ainda não abriu
 - Cadastro de empresa nova automatizado: a empresa aparece no eContador e a ficha abre sozinha; robôs
   consultam inscrição estadual e Simples Nacional, e a gerência aprova com a prova na tela
-- **1.912 testes automatizados** (30/10/2026) e trilha de auditoria de cada mudança
+- **1.912 testes automatizados** (30/10/2026) e trilha de auditoria das decisões tomadas no painel
 
 Desenvolvimento assistido por IA (Claude Code e ChatGPT), com especificação, revisão e validação próprias.
 
@@ -44,13 +43,14 @@ e sistemas** (e-CAC, PGFN, Caixa, Alterdata, eContador, prefeitura e outros): tr
 importação do MIT, guias de parcelamento (Receita Federal e PGFN), consultas ao Simples Nacional e à
 inscrição estadual, relatórios de folha e fichas no Alterdata, procurações e extratos do FGTS, DMS da
 prefeitura, comprovantes e situação fiscal do eContador, SPED e apurações sem movimento. As rotinas rodam
-por agenda, uma por vez, a partir das planilhas de controle dos setores; cada robô é conferido por SHA-256
-antes de rodar, repetir não duplica emissão e o resultado de cada empresa fica registrado, com aviso por
-e-mail. Onde o portal exige verificação contra robôs, como o login do gov.br, quem entra é uma pessoa.
+por agenda, uma por vez, a maioria a partir das planilhas de controle dos setores; a maioria dos robôs é
+conferida por SHA-256 antes de rodar, a repetição pula o que já está pronto e o resultado de cada empresa
+fica registrado, com aviso por e-mail. O login do gov.br é feito por uma pessoa.
 
-Números de 03/11/2026: **10.295 processos** e **15.064 documentos** registrados desde 09/2026; conferência
-dos certificados no Conectividade Social de **198 min para 25 s**; leitura dos pagamentos no eContador de
-**77 para 4 páginas**; **84.801 linhas de código**, 20.535 delas de testes (26/10/2026).
+Números de 03/11/2026: **10.295 processos** e **15.064 documentos** registrados, contando as ferramentas que
+deram origem à central; conferência dos certificados no Conectividade Social de **198 min**, no primeiro lote,
+para **25 s** quando nada mudou; leitura dos pagamentos no eContador só nas páginas do período;
+**84.801 linhas de código**, 20.535 delas de testes (26/10/2026).
 
 `C# (.NET)` `Python` `Node.js` `Playwright` `PowerShell` `.NET 10 (FlaUI)` `UI Automation` `APIs Google` `OCR`
 
@@ -58,20 +58,20 @@ dos certificados no Conectividade Social de **198 min para 25 s**; leitura dos p
 
 ## Outros projetos
 
-Todos em uso na rotina de um escritório contábil. Os repositórios são privados porque trabalham com dados
-de clientes.
+Todos em uso na rotina de um escritório contábil. Os repositórios são privados porque os sistemas
+trabalham com dados de clientes.
 
 | Projeto | O que resolve | Stack |
 |---|---|---|
 | **Apurações sem movimento** | Cruza a relação de empresas com os documentos de conferência antes de gerar as apurações de ICMS, ISSQN e PIS/COFINS sem movimento. Empresa com pendência é bloqueada com o motivo; arquivo existente nunca é sobrescrito. Desde 10/2026, também roda integrado à central de automação | Python |
 | **Emissor de NFS-e (padrão nacional)** | Aplicativo Windows que emite, consulta e cancela NFS-e pela API do Emissor Nacional, com o certificado A1 da própria empresa (conexão mTLS e XML assinado): busca o tomador no cadastro público do CNPJ, confere o CEP, aplica a tabela de serviços do município e valida o XML no esquema oficial antes de enviar. Só Simples Nacional, sem retenções. Instalador entregue aos clientes do escritório desde 11/2026, com 59 testes automatizados | C# · .NET 8 · WPF · Inno Setup |
-| **Faturamento consolidado** | Calcula o faturamento de até 12 competências a partir das apurações de vários sistemas (Alterdata, Sistema JB, PROMOB e outros), consolida matriz e filiais, confere com o balancete e a DRE e gera o demonstrativo em PDF, pronto para a assinatura do responsável legal, arquivando os documentos usados e enviando tudo por e-mail à contabilidade | Python |
+| **Faturamento consolidado** | Calcula o faturamento de até 12 competências a partir das apurações de vários sistemas (Alterdata, Sistema JB, PROMOB e outros), consolida matriz e filiais, confere com o balancete e a DRE e gera o demonstrativo em PDF, pronto para a assinatura do responsável legal, arquivando os documentos usados e enviando o demonstrativo e a memória de cálculo por e-mail à contabilidade | Python |
 | **Gestão de Extratos Bancários** | Lê a caixa de e-mail central, reconhece os extratos pelo conteúdo, identifica banco, conta, titular e competência, confronta a empresa com o cadastro do mês e arquiva o PDF na rede com nome padronizado, conferindo a cópia por hash e recibo assinado antes de retirar o original do Drive. Separa o documento guardado do pedido do cliente, que fica pendente até alguém responder. Em operação desde 09/2026 | Google Apps Script · Node.js · PowerShell · APIs Google · OCR |
 | **SPED Fiscal** | Cálculo do DIFAL e dos ajustes E111/E113 | Python |
 | **Ressarcimento de IPI** | Gera os arquivos R11 e R12 para importação no PER/DCOMP Web | Python |
 | **Reajuste de Dissídio** | Calcula o dissídio de cada funcionário pelas regras de 8 convenções coletivas (proporcionalidade, piso, teto, horistas e compensação de aumentos lida do PDF de alterações salariais), com conferência antes de gerar, e entrega a planilha do cliente pronta para o retroativo. Em produção desde 07/2026: 670 funcionários de 45 empresas até 19/10/2026 e 55 testes automatizados | Python · tkinter · openpyxl · pdfplumber |
 | **Retroativo do dissídio** | Calcula o retroativo a partir da planilha do reajuste e gera o arquivo de importação da folha no Alterdata | Python |
-| **Gerador Alterdata (importação do ponto)** | Transforma as planilhas de lançamentos e os espelhos de ponto em PDF dos clientes no TXT de importação do Alterdata, confere código e nome de cada funcionário, memoriza os códigos confirmados e bloqueia formatos ambíguos. Em uso pelo Departamento Pessoal desde 09/2026 | Python · tkinter · SQLite · PyMuPDF |
+| **Gerador Alterdata (importação do ponto)** | Transforma as planilhas de lançamentos e os espelhos de ponto em PDF dos clientes no TXT de importação do Alterdata, confere código e nome de cada funcionário, memoriza os códigos confirmados e bloqueia valores inválidos. Em uso pelo Departamento Pessoal desde 09/2026 | Python · tkinter · SQLite · PyMuPDF |
 | **Folha → contabilidade** | Integra os relatórios de folha do Alterdata ao arquivo de importação contábil do Infor | Python |
 
 ---
@@ -83,8 +83,7 @@ de clientes.
   humana na decisão final.
 - **Meço contra os arquivos de produção** antes de dizer que funciona: reconhecer o documento não prova
   que os valores foram lidos.
-- **Documento de cliente não entra no repositório**, nem como exemplo de teste.
-- **Tudo idempotente e rastreável**: rodar duas vezes não duplica, e cada mudança registra quem, quando
+- **Repetível e rastreável**: rodar de novo pula o que já está pronto, e cada decisão registra quem, quando
   e por quê.
 
 ---
